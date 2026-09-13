@@ -31,7 +31,7 @@ classifiers = [
 # modes, the tool palette, the menus and the dialogs -- is in OpenGLContext
 # itself, which is what glisteel-editor builds its own interface out of too.
 dependencies = [
-    "OpenGLContext>=3.0.0a3",
+    "OpenGLContext>=3.0.0a4",
     "openglcontext-marble-demo",
     "numpy>=2.0",
 ]
