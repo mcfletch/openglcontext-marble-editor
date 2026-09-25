@@ -222,7 +222,7 @@ def marks(level: Any) -> Group | None:
 def _rail(faces: _Faces, wall: Any, x: float, z: float, y: float,
           size: float, colour: Sequence[float]) -> None:
     """A rail is drawn where it stands: a bar along one edge of the cell."""
-    dcol, drow = Wall._OFFSET[wall.side]  # noqa: SLF001 the game has no public name for the cell step toward a wall's side
+    dcol, drow = Wall.OFFSET[wall.side]
     half = size * 0.5
     thick = size * 0.10
     centre_x, centre_z = x + dcol * half, z + drow * half
