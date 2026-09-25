@@ -79,6 +79,10 @@ select = [
     "S110", # no silent try/except/pass
     "PGH003", "PGH004",  # a type: ignore or noqa names the codes it silences
     "PLE0604", "PLE0605",  # __all__ is a list or tuple of strings
+    "RUF012",  # a mutable class attribute is annotated ClassVar
+    "S112", "TRY400",  # an error is not skipped silently, and is logged with its traceback
+    "DTZ",  # datetimes carry a time zone
+    "S102", "S202", "S301", "S307", "S310",  # no exec, unchecked tar extraction, pickle, eval or URL scheme
 ]
 ignore = [
     "E501",   # line too long -- kept readable by hand, as in the engine
