@@ -34,7 +34,7 @@ import random
 from typing import Any
 
 from openglcontext_marble_demo import fragments, pieces, storygen
-from openglcontext_marble_demo.level import Finish
+from openglcontext_marble_demo.level import Finish, Wall
 
 __all__ = ['CHAPTERS', 'STORY_LENGTHS', 'THEME_NAMES', 'entry_port',
            'add_chapter', 'add_story']
@@ -198,7 +198,6 @@ def _finish_at(level: Any, cell: tuple) -> None:
 
 def _themed(feature: Any, theme: Any) -> Any:
     """A wall in the theme's material; anything else as it came."""
-    from openglcontext_marble_demo.level import Wall
     if not isinstance(feature, Wall):
         return feature
     return Wall(cell=feature.cell, side=feature.side, height=feature.height,

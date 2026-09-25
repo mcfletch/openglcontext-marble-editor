@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import copy
 import dataclasses
+from collections import deque
 from collections.abc import Callable
 from typing import Any
 
@@ -437,7 +438,6 @@ class BoardEditor:
 
     def finish_reachable(self) -> bool:
         """Whether a marble could get from the start to the finish over tiles."""
-        from collections import deque
         cells = self.level.cells
         if self.level.start_cell not in cells:
             return False

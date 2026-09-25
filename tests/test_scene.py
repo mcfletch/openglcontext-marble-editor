@@ -4,8 +4,10 @@ Building a scene is nodes rather than GL, so what the map shows is something to
 assert rather than something to squint at. The three questions it has to answer
 are how high a tile is, what it is made of, and what is standing on it.
 """
+from OpenGLContext.scenegraph.basenodes import Background
 from openglcontext_marble_demo import generator
 from openglcontext_marble_demo.level import Bumper, Finish, Ramp, Wall
+from openglcontext_marble_demo.materials import SURFACES
 
 from marble_editor import scene
 from marble_editor.board import BoardEditor, blank
@@ -85,7 +87,6 @@ def test_a_higher_tile_is_drawn_lighter():
 
 
 def test_a_tile_is_drawn_in_its_own_surfaces_colour():
-    from openglcontext_marble_demo.materials import SURFACES
     editor = BoardEditor(blank(width=3, depth=3))
     editor.paint((0, 1), 'ice_sheet')
     painted = _colour_of(scene.tiles(editor.level), editor.level, (0, 1))
@@ -164,8 +165,6 @@ def test_a_mechanism_on_a_cell_that_is_not_there_is_not_drawn():
 
 def test_the_map_is_tiles_then_the_grid_then_the_marks():
     """Drawn in that order so nothing that matters is under something else."""
-    from OpenGLContext.scenegraph.basenodes import Background
-
     level = generator.generate(seed=3, difficulty=2)
     graph = scene.board_scene(level)
     assert len(graph.children) == 4
@@ -176,8 +175,6 @@ def test_the_board_says_what_the_frame_is_cleared_to():
     """A Background node, which is how a scene says it: set on the graph as a
     plain attribute it reached nothing, and the editor drew on whatever the
     window happened to start with."""
-    from OpenGLContext.scenegraph.basenodes import Background
-
     level = generator.generate(seed=3, difficulty=2)
     graph = scene.board_scene(level, background=(0.2, 0.3, 0.4))
     background = graph.children[0]

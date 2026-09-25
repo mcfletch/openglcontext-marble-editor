@@ -10,10 +10,12 @@ What a test can hold that to is that the board grows, stays one connected
 region, stays playable, and that undo takes the whole chapter back in one.
 """
 import pytest
-from openglcontext_marble_demo import fragments
+from openglcontext_marble_demo import fragments, pieces
+from openglcontext_marble_demo.game import PLAYING, MarbleGame
+from openglcontext_marble_demo.level import Bumper, Finish
 
 from marble_editor.board import BoardEditor, blank
-from marble_editor.chapters import CHAPTERS, add_chapter, entry_port
+from marble_editor.chapters import CHAPTERS, add_chapter, add_story, entry_port
 
 
 def _editor(**named):
@@ -65,7 +67,6 @@ def test_adding_a_chapter_grows_the_board():
 
 
 def test_the_board_is_still_one_region_afterwards():
-    from openglcontext_marble_demo import pieces
     editor = _editor(width=5, depth=8)
     add_chapter(editor, 'ramp_down')
     assert pieces.joined(editor.level.cells, editor.level.start_cell,
@@ -81,7 +82,6 @@ def test_the_finish_moves_to_the_end_of_what_was_added():
 
 
 def test_only_one_finish_pad_survives():
-    from openglcontext_marble_demo.level import Finish
     editor = _editor()
     add_chapter(editor, 'plateau')
     add_chapter(editor, 'ramp_down')
@@ -102,7 +102,6 @@ def test_a_chapter_brings_its_own_surfaces():
 
 
 def test_a_chapter_brings_its_own_mechanisms():
-    from openglcontext_marble_demo.level import Bumper
     editor = _editor()
     add_chapter(editor, 'scatter')
     assert any(isinstance(f, Bumper) for f in editor.level.features)
@@ -165,7 +164,6 @@ def test_a_chained_board_descends_as_it_goes():
 
 
 def test_the_board_a_chapter_built_can_be_played():
-    from openglcontext_marble_demo.game import PLAYING, MarbleGame
     editor = _editor(width=5, depth=6)
     for name in ('ramp_down', 'plateau', 'scatter', 'plateau'):
         add_chapter(editor, name)
@@ -181,7 +179,6 @@ def test_a_story_can_be_added_to_the_end_of_a_board():
     """Board -> Generate replaces what is open; this adds to it, which is what
     makes the library something to build a board out of rather than only
     something to start from."""
-    from marble_editor.chapters import add_story
     editor = BoardEditor(blank())
     before = len(editor.level.cells)
     assert add_story(editor, seed=3, chapters=4)
@@ -195,9 +192,6 @@ def test_a_story_added_to_a_board_leaves_it_navigable():
     it was placed ends up across the way on.  Laid without opening those joins
     again, a four-chapter story reaches 0 of its 109 cells from the start.
     """
-    from openglcontext_marble_demo import pieces
-
-    from marble_editor.chapters import add_story
     editor = BoardEditor(blank())
     add_story(editor, seed=3, chapters=4)
     reached = pieces.reachable_through(editor.level)
@@ -208,9 +202,6 @@ def test_a_story_added_to_a_board_leaves_it_navigable():
 
 def test_one_chapter_after_another_leaves_a_board_navigable():
     """The same join-opening, for the other way of assembling a board."""
-    from openglcontext_marble_demo import pieces
-
-    from marble_editor.chapters import add_chapter
     editor = BoardEditor(blank())
     for name in ('ramp_down', 'hairpin', 'kicker', 'plateau', 'split'):
         add_chapter(editor, name)
@@ -222,7 +213,6 @@ def test_one_chapter_after_another_leaves_a_board_navigable():
 
 def test_adding_a_story_is_one_press_of_undo():
     """However many chapters it laid.  It is one thing the designer did."""
-    from marble_editor.chapters import add_story
     editor = BoardEditor(blank())
     before = dict(editor.level.cells)
     add_story(editor, seed=5, chapters=6)
@@ -236,7 +226,6 @@ def test_a_story_never_removes_a_wall_the_designer_drew():
     """Opening the joins looks only at what this step laid.  A wall between two
     of the designer's own tiles is a wall they meant, and an editor that quietly
     removed it would be an editor that cannot draw a rail."""
-    from marble_editor.chapters import add_story
     editor = BoardEditor(blank())
     editor.place((0, 1), 'wall')
     drawn = [f for f in editor.level.features if getattr(f, 'cell', None) == (0, 1)]
@@ -247,9 +236,6 @@ def test_a_story_never_removes_a_wall_the_designer_drew():
 
 
 def test_a_story_can_be_asked_for_a_length_and_a_difficulty():
-    import pytest
-
-    from marble_editor.chapters import add_story
     short = BoardEditor(blank())
     add_story(short, seed=2, chapters=4)
     long = BoardEditor(blank())

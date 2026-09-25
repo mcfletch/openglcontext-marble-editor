@@ -10,8 +10,10 @@ What a test holds this to is that what comes out is playable, that it is a
 underneath: undoable, saveable, and editable a tile at a time.
 """
 import pytest
+from openglcontext_marble_demo.game import PLAYING, MarbleGame
 
 from marble_editor.board import BoardEditor, blank
+from marble_editor.chapters import add_chapter
 from marble_editor.generate import generate_story
 
 
@@ -36,7 +38,6 @@ def test_a_generated_board_is_playable():
 
 
 def test_a_generated_board_can_be_played_by_the_game():
-    from openglcontext_marble_demo.game import PLAYING, MarbleGame
     editor = _editor()
     generate_story(editor, seed=2, chapters=8)
     game = MarbleGame(editor.level)
@@ -104,7 +105,6 @@ def test_a_generated_board_can_be_edited_tile_by_tile():
 
 def test_a_chapter_can_be_added_to_a_generated_board():
     """The two halves of the job meet: compose, then extend by hand."""
-    from marble_editor.chapters import add_chapter
     editor = _editor()
     generate_story(editor, seed=1, chapters=6)
     before = len(editor.level.cells)

@@ -76,7 +76,7 @@ class _BoardTool(ToolMode):
             self._changed()
         return True
 
-    def on_release(self, pointer: Pointer) -> bool:
+    def on_release(self, pointer: Pointer) -> bool:  # noqa: ARG002 the ToolMode.on_release signature
         if not self._dragging:
             return False
         self._dragging = False
@@ -102,7 +102,7 @@ class _BoardTool(ToolMode):
             self.on_change()
 
     # -- what this tool actually does --------------------------------------
-    def apply(self, cell: tuple[int, int], pointer: Pointer) -> bool:
+    def apply(self, cell: tuple[int, int], pointer: Pointer) -> bool:  # noqa: ARG002 the hook every tool overrides
         """Change ``cell``.  Overridden by every tool."""
         return False
 
@@ -146,7 +146,7 @@ class HeightTool(_BoardTool):
             self.editor.level.cells[cell] + steps * HEIGHT_STEP, 6)
         return super().on_press(pointer)
 
-    def apply(self, cell: tuple[int, int], pointer: Pointer) -> bool:
+    def apply(self, cell: tuple[int, int], pointer: Pointer) -> bool:  # noqa: ARG002 the _BoardTool.apply signature
         if self._target is None:
             return False
         return self.editor.level_to(cell, self._target)
@@ -171,7 +171,7 @@ class SurfaceTool(_BoardTool):
         return self.editor.paint(cell, wanted)
 
     def on_key(self, name: str,
-                   modifiers: tuple[int, int, int]) -> bool:
+                   modifiers: tuple[int, int, int]) -> bool:  # noqa: ARG002 the ToolMode.on_key signature
         """1..n choose which surface the pointer paints."""
         if name.isdigit() and 1 <= int(name) <= len(SURFACE_NAMES):
             self.surface = SURFACE_NAMES[int(name) - 1]
@@ -201,7 +201,7 @@ class MechanismTool(_BoardTool):
         return self.editor.place(cell, self.kind)
 
     def on_key(self, name: str,
-                   modifiers: tuple[int, int, int]) -> bool:
+                   modifiers: tuple[int, int, int]) -> bool:  # noqa: ARG002 the ToolMode.on_key signature
         if name.isdigit() and 1 <= int(name) <= len(PLACEABLE_ORDER):
             self.kind = PLACEABLE_ORDER[int(name) - 1]
             self._changed()
@@ -232,7 +232,7 @@ class MarkerTool(_BoardTool):
             return self.editor.set_finish(cell)
         return self.editor.set_start(cell)
 
-    def on_drag(self, pointer: Pointer) -> bool:
+    def on_drag(self, pointer: Pointer) -> bool:  # noqa: ARG002 the ToolMode.on_drag signature
         return True                 # took the gesture; a marker does not smear
 
 

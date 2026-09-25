@@ -8,7 +8,7 @@ these tests are about *gestures*, and ``test_board`` is about rules.
 import pytest
 from OpenGLContext.edit.tools import Pointer
 
-from marble_editor.board import HEIGHT_STEP, BoardEditor, blank
+from marble_editor.board import HEIGHT_STEP, PLACEABLE_ORDER, SURFACE_NAMES, BoardEditor, blank
 from marble_editor.editing import (
     LEFT,
     RIGHT,
@@ -152,7 +152,6 @@ def test_the_right_button_paints_the_boards_own_surface_back():
 def test_a_number_key_chooses_the_surface():
     tool = SurfaceTool(editor=_editor())
     assert tool.on_key('2', (0, 0, 0))
-    from marble_editor.board import SURFACE_NAMES
     assert tool.surface == SURFACE_NAMES[1]
 
 
@@ -178,7 +177,6 @@ def test_the_right_button_clears_a_cell():
 
 
 def test_a_number_key_chooses_the_mechanism():
-    from marble_editor.board import PLACEABLE_ORDER
     tool = MechanismTool(editor=_editor())
     assert tool.on_key('4', (0, 0, 0))
     assert tool.kind == PLACEABLE_ORDER[3]

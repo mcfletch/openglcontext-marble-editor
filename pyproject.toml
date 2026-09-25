@@ -83,6 +83,10 @@ select = [
     "S112", "TRY400",  # an error is not skipped silently, and is logged with its traceback
     "DTZ",  # datetimes carry a time zone
     "S102", "S202", "S301", "S307", "S310",  # no exec, unchecked tar extraction, pickle, eval or URL scheme
+    "RUF100",  # every noqa silences something
+    "PLC0415",  # imports at the top of the module
+    "SLF001",  # no reaching into another object's private names
+    "ARG",  # every argument is used, or the signature is fixed by a protocol
 ]
 ignore = [
     "E501",   # line too long -- kept readable by hand, as in the engine

@@ -7,7 +7,8 @@ it may not become by accident, and what one press of undo has to give back.
 import dataclasses
 
 import pytest
-from openglcontext_marble_demo import mechanisms
+from openglcontext_marble_demo import generator, levelfile, mechanisms
+from openglcontext_marble_demo.game import PLAYING, MarbleGame
 from openglcontext_marble_demo.level import Bumper, Finish, Ramp, RotatingArm, Wall
 
 from marble_editor.board import (
@@ -99,7 +100,6 @@ def test_lowering_is_raising_the_other_way():
 
 def test_a_step_never_exceeds_what_a_marble_can_roll():
     """One press cannot build a wall by accident."""
-    from openglcontext_marble_demo import generator
     assert HEIGHT_STEP <= generator.MAX_STEP + 1e-9
 
 
@@ -305,7 +305,10 @@ def test_the_history_is_bounded():
     editor = _editor(width=3, depth=3)
     for step in range(BoardEditor.HISTORY + 20):
         editor.raise_by((0, 1), 1 if step % 2 == 0 else -1)
-    assert len(editor._past) <= BoardEditor.HISTORY
+    undone = 0
+    while editor.undo():
+        undone += 1
+    assert undone == BoardEditor.HISTORY
 
 
 def test_opening_another_board_forgets_the_history():
@@ -389,9 +392,6 @@ def test_the_title_says_when_there_is_work_not_in_the_file():
 
 def test_an_edited_board_builds_into_a_game_and_plays(tmp_path):
     """The point of the editor: the game plays what was drawn."""
-    from openglcontext_marble_demo import levelfile
-    from openglcontext_marble_demo.game import PLAYING, MarbleGame
-
     editor = _editor(width=5, depth=10)
     editor.place((1, 3), 'bumper')
     editor.place((0, 4), 'ramp')

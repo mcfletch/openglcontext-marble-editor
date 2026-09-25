@@ -43,42 +43,42 @@ os.environ.setdefault('OPENGLCONTEXT_RENDERER', 'pbr')
 # printed at startup so it can be quoted.  ``--no-telemetry`` turns it off.
 os.environ.setdefault('OPENGLCONTEXT_TELEMETRY', '1')
 
-from OpenGLContext import testingcontext  # noqa: E402
-from OpenGLContext.edit.mapview import MapView, MapViewPlatform  # noqa: E402
-from OpenGLContext.events.systemtime import systemTime  # noqa: E402
-from OpenGLContext.physics.demo import disable_vsync  # noqa: E402
-from OpenGLContext.scenegraph.scenegraph import SceneGraph  # noqa: E402
-from OpenGLContext.ui.menu import MenuBar, MenuItem  # noqa: E402
-from OpenGLContext.ui.overlay import OverlayMixin  # noqa: E402
-from OpenGLContext.ui.toolpalette import ToolPalette  # noqa: E402
-from OpenGLContext.ui.widgets import Separator  # noqa: E402
-from OpenGLContext.video.recorder import RecordingMixin  # noqa: E402
-from openglcontext_marble_demo import generator, levelfile  # noqa: E402
+from OpenGLContext import testingcontext
+from OpenGLContext.edit.mapview import MapView, MapViewPlatform
+from OpenGLContext.events.systemtime import systemTime
+from OpenGLContext.physics.demo import disable_vsync
+from OpenGLContext.scenegraph.scenegraph import SceneGraph
+from OpenGLContext.ui.menu import MenuBar, MenuItem
+from OpenGLContext.ui.overlay import OverlayMixin
+from OpenGLContext.ui.toolpalette import ToolPalette
+from OpenGLContext.ui.widgets import Separator
+from OpenGLContext.video.recorder import RecordingMixin
+from openglcontext_marble_demo import generator, levelfile
 
-from marble_editor import scene  # noqa: E402
-from marble_editor.board import (  # noqa: E402
+from marble_editor import scene
+from marble_editor.board import (
     PLACEABLE,
     PLACEABLE_ORDER,
     SURFACE_NAMES,
     BoardEditor,
     blank,
 )
-from marble_editor.chapters import (  # noqa: E402
+from marble_editor.chapters import (
     CHAPTERS,
     STORY_LENGTHS,
     THEME_NAMES,
     add_chapter,
     add_story,
 )
-from marble_editor.controls import ZOOM_STEP, MapControls  # noqa: E402
-from marble_editor.editing import MechanismTool, SurfaceTool, editor_tools  # noqa: E402
-from marble_editor.generate import (  # noqa: E402
+from marble_editor.controls import ZOOM_STEP, MapControls
+from marble_editor.editing import MechanismTool, SurfaceTool, editor_tools
+from marble_editor.generate import (
     CHAPTER_COUNTS,
     DIFFICULTIES,
     generate_story,
 )
-from marble_editor.status import EditorStatus  # noqa: E402
-from marble_editor.tour import default_tour, play  # noqa: E402
+from marble_editor.status import EditorStatus
+from marble_editor.tour import default_tour, play
 
 log = logging.getLogger(__name__)
 
@@ -224,7 +224,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
         self._reserved_at = float(getattr(metrics, 'scale', 0.0)) if metrics else 0.0
         self.status.reserved = (MENU_BAR_ROOM, 0.0, 0.0, self.palette.room(metrics))
 
-    def OnIdle(self, *args: Any) -> int:
+    def OnIdle(self, *args: Any) -> int:  # noqa: ARG002 the Context.OnIdle signature
         """Between frames: play the tour, and put right what a resize left stale."""
         self.playTour()
         if self.recording:
@@ -265,7 +265,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
             return '%s: %s' % (tool.label, tool.surface)
         return str(tool.label)
 
-    def _tool_changed(self, tool: Any) -> None:
+    def _tool_changed(self, _tool: Any) -> None:
         self._report()
 
     # -- events ------------------------------------------------------------
@@ -306,7 +306,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
                 return str(tool.name)
         return ''
 
-    def _on_frame(self, event: Any = None) -> None:
+    def _on_frame(self, _event: Any = None) -> None:
         self._frame_all()
 
     def _frame_all(self) -> None:
@@ -342,10 +342,10 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
 
     # The menu wants a callback that answers nothing; the key handler wants one
     # that says whether the key was taken. These are the menu's half.
-    def _undoChosen(self, widget: Any) -> None:
+    def _undoChosen(self, _widget: Any) -> None:
         self._undo()
 
-    def _redoChosen(self, widget: Any) -> None:
+    def _redoChosen(self, _widget: Any) -> None:
         self._redo()
 
     def _play(self) -> None:
@@ -382,14 +382,14 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
     def _menus(self) -> list:
         return [
             ('File', [
-                MenuItem(text='New', on_activate=lambda w: self._new()),
+                MenuItem(text='New', on_activate=lambda _widget: self._new()),
                 MenuItem(text='Save', shortcut='<ctrl-s>',
-                         on_activate=lambda w: self._save()),
+                         on_activate=lambda _widget: self._save()),
                 Separator(),
                 MenuItem(text='Play it', shortcut='<ctrl-p>',
-                         on_activate=lambda w: self._play()),
+                         on_activate=lambda _widget: self._play()),
                 Separator(),
-                MenuItem(text='Quit', on_activate=lambda w: self.OnQuit()),
+                MenuItem(text='Quit', on_activate=lambda _widget: self.OnQuit()),
             ]),
             ('Edit', [
                 MenuItem(text='Undo', shortcut='<ctrl-z>',
@@ -402,18 +402,18 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
                 Separator(),
                 MenuItem(text='Generate a board', submenu=self._generate_items()),
                 MenuItem(text='Start again from a generated board',
-                         on_activate=lambda w: self._regenerate()),
+                         on_activate=lambda _widget: self._regenerate()),
             ]),
             ('Story', self._chapter_items()),
             ('Place', self._mechanism_items()),
             ('Surface', self._surface_items()),
             ('View', [
                 MenuItem(text='Fit the board', shortcut='f',
-                         on_activate=lambda w: self._frame_all()),
+                         on_activate=lambda _widget: self._frame_all()),
                 MenuItem(text='Zoom in',
-                         on_activate=lambda w: self.controls.zoom(1.0 / ZOOM_STEP)),
+                         on_activate=lambda _widget: self.controls.zoom(1.0 / ZOOM_STEP)),
                 MenuItem(text='Zoom out',
-                         on_activate=lambda w: self.controls.zoom(ZOOM_STEP)),
+                         on_activate=lambda _widget: self.controls.zoom(ZOOM_STEP)),
             ]),
         ]
 
@@ -429,7 +429,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
             levels = []
             for difficulty in DIFFICULTIES:
                 item = MenuItem(text='difficulty %d' % difficulty)
-                item.on_activate = (lambda widget, count=count,
+                item.on_activate = (lambda _widget, count=count,
                                     difficulty=difficulty:
                                     self._generate(count, difficulty))
                 levels.append(item)
@@ -466,7 +466,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
             variants = []
             for variant in entry.variants:
                 item = MenuItem(text=variant)
-                item.on_activate = (lambda widget, name=name, variant=variant:
+                item.on_activate = (lambda _widget, name=name, variant=variant:
                                     self._add_chapter(name, variant))
                 variants.append(item)
             items.append(MenuItem(text=_titled(name), submenu=variants))
@@ -479,7 +479,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
             levels = []
             for difficulty in DIFFICULTIES:
                 item = MenuItem(text='difficulty %d' % difficulty)
-                item.on_activate = (lambda widget, count=count,
+                item.on_activate = (lambda _widget, count=count,
                                     difficulty=difficulty:
                                     self._add_story(count, difficulty))
                 levels.append(item)
@@ -493,7 +493,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
                           checkable=True, checked=(name == self.chapter_theme))
                  for name in names]
         for item, name in zip(items, names, strict=True):
-            item.on_activate = (lambda widget, name=name, items=items:
+            item.on_activate = (lambda _widget, name=name, items=items:
                                 self._choose_theme(name, items))
         return items
 
@@ -550,7 +550,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
                           checkable=True, checked=(kind == tool.kind))
                  for number, kind in enumerate(PLACEABLE_ORDER, start=1)]
         for item, kind in zip(items, PLACEABLE_ORDER, strict=True):
-            item.on_activate = (lambda widget, kind=kind, items=items:
+            item.on_activate = (lambda _widget, kind=kind, items=items:
                                 self._choose_mechanism(kind, items))
         return items
 
@@ -567,7 +567,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
                           checked=(name == tool.surface))
                  for number, name in enumerate(SURFACE_NAMES, start=1)]
         for item, name in zip(items, SURFACE_NAMES, strict=True):
-            item.on_activate = (lambda widget, name=name, items=items:
+            item.on_activate = (lambda _widget, name=name, items=items:
                                 self._choose_surface(name, items))
         return items
 
@@ -587,7 +587,7 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
                           checked=(seconds == self.editor.level.time_limit))
                  for seconds in offered]
         for item, seconds in zip(items, offered, strict=True):
-            item.on_activate = (lambda widget, seconds=seconds, items=items,
+            item.on_activate = (lambda _widget, seconds=seconds, items=items,
                                 offered=offered: self._choose_clock(
                                     seconds, items, offered))
         return items
