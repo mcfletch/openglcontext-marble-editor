@@ -49,7 +49,6 @@ from OpenGLContext.events.systemtime import systemTime
 from OpenGLContext.physics.demo import disable_vsync
 from OpenGLContext.scenegraph.scenegraph import SceneGraph
 from OpenGLContext.ui.menu import MenuBar, MenuItem
-from OpenGLContext.ui.overlay import OverlayMixin
 from OpenGLContext.ui.toolpalette import ToolPalette
 from OpenGLContext.ui.widgets import Separator
 from OpenGLContext.video.recorder import RecordingMixin
@@ -108,7 +107,7 @@ def board_bounds(level: Any, margin: float = MARGIN) -> Any:
             (max(columns) * size + room, max(rows) * size + room))
 
 
-class EditorContext(RecordingMixin, OverlayMixin, Context):    # pragma: no cover - needs a window
+class EditorContext(RecordingMixin, Context):    # pragma: no cover - needs a window
     """The editor's window: a map, a menu bar, and the tools in between."""
 
     windowSystemName = 'glfw'

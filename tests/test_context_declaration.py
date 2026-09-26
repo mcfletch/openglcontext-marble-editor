@@ -1,13 +1,13 @@
 """What the editor's window is: GLFW, and no navigation beside the map."""
 from OpenGLContext.context import Context
-from OpenGLContext.ui.overlay import OverlayMixin
+from OpenGLContext.ui.overlay import OverlayStackMixin
 
 from marble_editor.app import EditorContext
 
 
 def test_it_is_a_context_with_the_overlay():
     assert issubclass(EditorContext, Context)
-    assert issubclass(EditorContext, OverlayMixin)
+    assert issubclass(EditorContext, OverlayStackMixin)
 
 
 def test_it_opens_a_glfw_window():
