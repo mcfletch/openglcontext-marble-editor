@@ -34,7 +34,6 @@ import sys
 from types import SimpleNamespace
 from typing import Any
 
-os.environ.setdefault('OPENGLCONTEXT_BACKEND', 'glfw')
 os.environ.setdefault('OPENGLCONTEXT_RENDERER', 'pbr')
 # Every session is recorded unless the caller says otherwise.  What goes wrong in
 # an editor goes wrong at a moment -- a piece drawn where the board says it is
@@ -43,13 +42,13 @@ os.environ.setdefault('OPENGLCONTEXT_RENDERER', 'pbr')
 # printed at startup so it can be quoted.  ``--no-telemetry`` turns it off.
 os.environ.setdefault('OPENGLCONTEXT_TELEMETRY', '1')
 
-from OpenGLContext import testingcontext
+from OpenGLContext.context import Context
+from OpenGLContext.contextdefinition import ContextDefinition
 from OpenGLContext.edit.mapview import MapView, MapViewPlatform
 from OpenGLContext.events.systemtime import systemTime
 from OpenGLContext.physics.demo import disable_vsync
 from OpenGLContext.scenegraph.scenegraph import SceneGraph
 from OpenGLContext.ui.menu import MenuBar, MenuItem
-from OpenGLContext.ui.overlay import OverlayMixin
 from OpenGLContext.ui.toolpalette import ToolPalette
 from OpenGLContext.ui.widgets import Separator
 from OpenGLContext.video.recorder import RecordingMixin
@@ -82,8 +81,6 @@ from marble_editor.tour import default_tour, play
 
 log = logging.getLogger(__name__)
 
-BaseContext: Any = testingcontext.getInteractive()
-
 #: How much of the top of the window the menu bar takes, in reference pixels,
 #: so the read-outs start below it rather than under it.
 MENU_BAR_ROOM = 30.0
@@ -110,8 +107,12 @@ def board_bounds(level: Any, margin: float = MARGIN) -> Any:
             (max(columns) * size + room, max(rows) * size + room))
 
 
-class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no cover - needs a window
+class EditorContext(RecordingMixin, Context):    # pragma: no cover - needs a window
     """The editor's window: a map, a menu bar, and the tools in between."""
+
+    windowSystemName = 'glfw'
+    #: No navigation: the map platform is the one thing that moves the view.
+    contextDefinition = ContextDefinition(navigation=None)
 
     config: Any = None
 
@@ -133,12 +134,6 @@ class EditorContext(RecordingMixin, OverlayMixin, BaseContext):    # pragma: no 
         # the window is resized.
         self.platform = MapViewPlatform(self.view, self.getViewPort())
         self.platform.setViewport(*self.getViewPort())
-        # The map platform is the sole driver of the camera, so unbind the
-        # default free-fly movement manager or the two fight over it.
-        manager = getattr(self, 'movementManager', None)
-        if manager is not None:
-            manager.unbind(self)
-            self.movementManager = None
 
         self.tools = editor_tools(self.editor, self.view, self.getViewPort,
                                   on_change=self._board_changed,
