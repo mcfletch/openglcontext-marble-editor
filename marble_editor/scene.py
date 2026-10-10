@@ -41,8 +41,8 @@ from OpenGLContext.scenegraph.basenodes import (
     IndexedLineSet,
     Shape,
 )
-from OpenGLContext.scenegraph.pbrmaterial import PBRMaterial
 from OpenGLContext.scenegraph.scenegraph import SceneGraph
+from OpenGLContext.scenegraph.unlitmaterial import UnlitMaterial
 from openglcontext_marble_demo.level import (
     Bumper,
     Elevator,
@@ -95,9 +95,7 @@ LIGHT_LOW = 0.55
 
 def _unlit(color: Sequence[float]) -> Appearance:
     """An appearance that draws exactly the colour it is given."""
-    return Appearance(material=PBRMaterial(
-        baseColor=tuple(color), emissiveColor=tuple(color),
-        metallic=0.0, roughness=1.0, unlit=True))
+    return Appearance(material=UnlitMaterial(emissiveColor=tuple(color)))
 
 
 def _shade(color: Sequence[float], height: float, lowest: float,

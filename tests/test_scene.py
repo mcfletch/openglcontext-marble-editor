@@ -33,7 +33,7 @@ def _quads(group):
 def _colours(group):
     """The colour each shape of a node is drawn in."""
     return [tuple(round(float(part), 4)
-                  for part in shape.appearance.material.baseColor)
+                  for part in shape.appearance.material.emissiveColor)
             for shape in _shapes(group)]
 
 
@@ -58,7 +58,7 @@ def _colour_of(group, level, cell):
                     and abs(float(point[0]) - x) <= size * 0.5 + 1e-6
                     and abs(float(point[2]) - z) <= size * 0.5 + 1e-6):
                 return tuple(round(float(part), 4)
-                             for part in shape.appearance.material.baseColor)
+                             for part in shape.appearance.material.emissiveColor)
     raise AssertionError('nothing drawn at %r' % (cell,))
 
 
