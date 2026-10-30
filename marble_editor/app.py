@@ -46,7 +46,6 @@ from OpenGLContext.context import Context
 from OpenGLContext.contextdefinition import ContextDefinition
 from OpenGLContext.edit.mapview import MapView, MapViewPlatform
 from OpenGLContext.events.systemtime import systemTime
-from OpenGLContext.physics.demo import disable_vsync
 from OpenGLContext.scenegraph.scenegraph import SceneGraph
 from OpenGLContext.ui.menu import MenuBar, MenuItem
 from OpenGLContext.ui.toolpalette import ToolPalette
@@ -171,7 +170,7 @@ class EditorContext(RecordingMixin, Context):    # pragma: no cover - needs a wi
             # the swap waits for the display, and an editor -- which is
             # event-driven and asks for a frame only when something changed --
             # then draws almost none at all.
-            disable_vsync()
+            self.setVSync(False)
             self.setupRecording(self.config.record, **self.config.record_options)
         print(__doc__)
 
