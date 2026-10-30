@@ -133,7 +133,7 @@ warn_unused_ignores = true
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]
-module = ["OpenGLContext.*", "openglcontext_marble_demo.*", "omi_physics.*", "OpenGL.*"]
+module = ["OpenGLContext.*", "openglcontext_marble_demo.*", "OpenGL.*"]
 ignore_missing_imports = true
 follow_untyped_imports = false
 
