@@ -21,6 +21,10 @@ env:
   # catch: when the engine moves a module, this workflow is what says so on the
   # day it happens rather than months later.
   ENGINE_BRANCH: develop
+  # pyjoltphysics, the engine's physics, is not on PyPI yet. It is built from
+  # the develop branch of its repository, with the Jolt submodule, which pip
+  # clones recursively for a git requirement. Remove the
+  # `pyjoltphysics @ git+...` lines below once pyjoltphysics is on PyPI.
 
 jobs:
   test:
@@ -45,6 +49,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --pre \
             "PyOpenGL @ git+https://github.com/mcfletch/pyopengl@${ENGINE_BRANCH}" \
+            "pyjoltphysics @ git+https://github.com/mcfletch/pyjoltphysics@develop" \
             "OpenGLContext @ git+https://github.com/mcfletch/openglcontext@${ENGINE_BRANCH}"
 
       - name: Install the game and the editor
@@ -74,6 +79,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install --pre \
             "PyOpenGL @ git+https://github.com/mcfletch/pyopengl@${ENGINE_BRANCH}" \
+            "pyjoltphysics @ git+https://github.com/mcfletch/pyjoltphysics@develop" \
             "OpenGLContext @ git+https://github.com/mcfletch/openglcontext@${ENGINE_BRANCH}"
           python -m pip install --pre \
             "openglcontext-marble-demo @ git+https://github.com/mcfletch/marble-demo@main"
@@ -102,6 +108,7 @@ jobs:
           python -m pip install --upgrade pip build
           python -m pip install --pre \
             "PyOpenGL @ git+https://github.com/mcfletch/pyopengl@${ENGINE_BRANCH}" \
+            "pyjoltphysics @ git+https://github.com/mcfletch/pyjoltphysics@develop" \
             "OpenGLContext @ git+https://github.com/mcfletch/openglcontext@${ENGINE_BRANCH}"
           python -m pip install --pre \
             "openglcontext-marble-demo @ git+https://github.com/mcfletch/marble-demo@main"
