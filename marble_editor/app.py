@@ -218,7 +218,7 @@ class EditorContext(RecordingMixin, Context):    # pragma: no cover - needs a wi
         self._reserved_at = float(getattr(metrics, 'scale', 0.0)) if metrics else 0.0
         self.status.reserved = (MENU_BAR_ROOM, 0.0, 0.0, self.palette.room(metrics))
 
-    def OnIdle(self, *args: Any) -> int:  # noqa: ARG002 the Context.OnIdle signature
+    def OnIdle(self, *arguments: Any) -> int:  # noqa: ARG002 the Context.OnIdle signature
         """Between frames: play the tour, and put right what a resize left stale."""
         self.playTour()
         if self.recording:
