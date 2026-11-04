@@ -12,3 +12,4 @@ dist/
 # Frames written by tools/capture.py when it is pointed at the checkout rather
 # than at plans/images/.
 /*.png
+/.claude/
