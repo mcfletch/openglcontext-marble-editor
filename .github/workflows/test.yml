@@ -13,7 +13,7 @@ on:
 env:
   # The editor tracks the tip of the engine rather than its last release: it
   # uses the map view, the tool modes, the tool palette and the menu bar, and
-  # PyPI carries OpenGLContext 3.0.0a2 and PyOpenGL 4.0.0a1. The game comes from
+  # PyPI carries OpenGLContext 3.0.0a2. The game comes from
   # its own repository for the same reason: the board format lives there, and
   # the editor and the game must never be built against two versions of it.
   #
@@ -41,7 +41,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      # `--pre` throughout: most of the stack (PyOpenGL 4.0.0a, PyVRML97 2.3.4b,
+      # `--pre` throughout: most of the stack (PyVRML97 2.3.4b,
       # simpleparse 3.0.0a, TTFQuery 2.0.1a) carries pre-release versions, which
       # pip skips by default.
       - name: Install the engine from its development branch
