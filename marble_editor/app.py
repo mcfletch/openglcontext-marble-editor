@@ -42,6 +42,7 @@ os.environ.setdefault('OPENGLCONTEXT_RENDERER', 'pbr')
 # printed at startup so it can be quoted.  ``--no-telemetry`` turns it off.
 os.environ.setdefault('OPENGLCONTEXT_TELEMETRY', '1')
 
+from OpenGLContext import renderoptions
 from OpenGLContext.context import Context
 from OpenGLContext.contextdefinition import ContextDefinition
 from OpenGLContext.edit.mapview import MapView, MapViewPlatform
@@ -697,6 +698,8 @@ def main(argv: list[str] | None = None) -> int:
         # Where "start again from a generated board" counts from; it moves on
         # each time, so asking again asks for a different board.
         seed=arguments.seed if arguments.seed is not None else 0)
+    if arguments.record:
+        renderoptions.default_env('OPENGLCONTEXT_API', 'gl')  # the recorder reads the frame through GL
     if arguments.size:
         EditorContext.ContextMainLoop(size=tuple(arguments.size))
     else:
