@@ -56,7 +56,7 @@ jobs:
       - name: Install the game and the editor
         run: |
           python -m pip install --pre \
-            "openglcontext-marble-demo @ git+https://github.com/mcfletch/marble-demo@main"
+            "openglcontext-marble-demo @ git+https://github.com/mcfletch/openglcontext-marble-demo@${ENGINE_BRANCH}"
           python -m pip install --pre -e ".[test]"
 
       # Everything but app.py is headless: the rules about what a board may be,
@@ -84,7 +84,7 @@ jobs:
             "pyjoltphysics @ git+https://github.com/mcfletch/pyjoltphysics@develop" \
             "OpenGLContext @ git+https://github.com/mcfletch/openglcontext@${ENGINE_BRANCH}"
           python -m pip install --pre \
-            "openglcontext-marble-demo @ git+https://github.com/mcfletch/marble-demo@main"
+            "openglcontext-marble-demo @ git+https://github.com/mcfletch/openglcontext-marble-demo@${ENGINE_BRANCH}"
           python -m pip install --pre -e ".[dev]"
 
       # Gates rather than good intentions: both are configured in pyproject.toml
@@ -114,7 +114,7 @@ jobs:
             "pyjoltphysics @ git+https://github.com/mcfletch/pyjoltphysics@develop" \
             "OpenGLContext @ git+https://github.com/mcfletch/openglcontext@${ENGINE_BRANCH}"
           python -m pip install --pre \
-            "openglcontext-marble-demo @ git+https://github.com/mcfletch/marble-demo@main"
+            "openglcontext-marble-demo @ git+https://github.com/mcfletch/openglcontext-marble-demo@${ENGINE_BRANCH}"
           python -m build --sdist
           python -m pip install --pre dist/*.tar.gz
       - name: Import it from somewhere that is not the checkout
