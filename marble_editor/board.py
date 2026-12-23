@@ -33,7 +33,7 @@ import copy
 import dataclasses
 from collections import deque
 from collections.abc import Callable
-from typing import Any
+from typing import Any, cast
 
 from openglcontext_marble_demo import levelfile, mechanisms
 from openglcontext_marble_demo.level import (
@@ -194,7 +194,7 @@ class BoardEditor:
         return True
 
     def _snapshot(self) -> dict:
-        return copy.deepcopy(levelfile.to_json(self.level))
+        return cast('dict', copy.deepcopy(levelfile.to_json(self.level)))
 
     def _restore(self, document: dict) -> None:
         self.level = levelfile.from_json(document)
